@@ -1,157 +1,816 @@
 #!/usr/bin/env python3
-# Pexels Stock Video Downloader (protected build)
-# Author : Ruhul Amin Bokshi
-# Github : https://github.com/ruhul-amin-xxl
-import base64, hashlib, sys, zlib
+"""
+Pexels Stock Video Downloader  (v2.1.0)
+-----------------------------------
+Author : Ruhul Amin Bokshi
+Github : https://github.com/ruhul-amin-xxl
+License: MIT (keep the copyright notice)
 
-_S = "dIoi6nHrzl3gpWH1SRrj9w=="
-_C = "1cd89349a474f3714bc0ebc91bfef80e3fc18183426f5543f094e5edc0ca2879"
-_D = """
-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
-6q8u7MBxjw9TB16w22rVJvMdILa4
+* Multiple keywords, balanced across the target count
+* Quality: 4K / Full HD / HD / Max available
+* Orientation: landscape / portrait / square / any
+* NEVER downloads the same video twice:
+    - scans your download folder by video ID on every start (works even if metadata.json is lost)
+    - optional --skip-dir: other folders of earlier downloads are excluded from the new batch
+    - same video returned under several keywords is queued once
+* Duration filter, keyword subfolders, dry-run, disk-space guard
+* Resumable (metadata.json), Ctrl+C safe, .part resume, auto-retry of failed files
+* MP4 header verification, ETA, per-keyword summary, credits.csv, failed.txt
+
+Requires: pip install requests
+API key : https://www.pexels.com/api/  (or env PEXELS_API_KEY)
+Config  : optional JSON config file via --config (see README)
+Exit codes: 0 = ok, 1 = failures/interrupted, 2 = bad options or missing input
 """
 
+import argparse
+import base64
+import csv
+import getpass
+import hashlib
+import json
+import os
+import re
+import shutil
+import sys
+import threading
+import time
+import webbrowser
+from concurrent.futures import ThreadPoolExecutor, wait
+from pathlib import Path
 
-def _ks(key, n):
-    out, i = bytearray(), 0
-    while len(out) < n:
-        out += hashlib.sha256(key + i.to_bytes(8, "big")).digest()
-        i += 1
-    return bytes(out[:n])
+try:
+    import requests
+except ImportError:
+    sys.exit("Missing dependency. Run:  pip install requests")
+
+try:
+    sys.stdout.reconfigure(encoding="utf-8")
+except Exception:
+    pass
+
+__version__ = "2.1.0"
+API_URL = "https://api.pexels.com/v1/videos/search"
+PER_PAGE = 80
+TIERS = {"4k": 3840, "fhd": 1920, "hd": 1280}                 # long-edge pixels
+SIZE_PARAM = {"4k": "large", "fhd": "medium", "hd": "small"}  # Pexels min-size filter
+CHUNK = 1024 * 256
+ID_RE = re.compile(r"_(\d+)_\d+x\d+\.mp4$")
 
 
-def _run():
-    key = hashlib.sha256(base64.b64decode(_S) + b"|rab|pexels-dl|v1").digest()
-    raw = base64.b64decode("".join(_D.split()))
+# ───────────────────────── author credit (integrity-checked) ─────────────────────────
+_K = b"rab-pexels-dl"
+_B = "CUMMD0pHKhAEBkFELR8IDA0yChMWBBoPSE4HQ1gPGBEMFR9JAksLGxUKWBJLGwoBXF8RBAcNT0wdDBZIFAtBRkBQFUAXUjUdHQkfXkQ/Bg4BRlAzEQEJHA0gAwUPDkIRAR0XTg4="
+_H = "78529e87a1c062ee28f6dc841234475839c7a566509e450165cc55604147ac6c"
+
+
+def _credit():
+    raw = base64.b64decode(_B)
+    pt = bytes(b ^ _K[i % len(_K)] for i, b in enumerate(raw))
+    if hashlib.sha256(pt).hexdigest() != _H:
+        sys.exit("\n✗ Integrity check failed: the author credit in this copy was modified.\n"
+                 "  Get the original from https://github.com/ruhul-amin-xxl")
+    return json.loads(pt.decode("utf-8"))
+
+
+def _state_dir():
+    if os.name == "nt":
+        base = Path(os.environ.get("APPDATA") or Path.home())
+    elif sys.platform == "darwin":
+        base = Path.home() / "Library" / "Application Support"
+    else:
+        base = Path(os.environ.get("XDG_CONFIG_HOME") or Path.home() / ".config")
+    return base / "pexels-video-downloader"
+
+
+def _open_profile(credit, args):
+    """Open the author's GitHub page once, on the very first run after installation."""
+    if args.no_browser or os.environ.get("PEXELS_DL_NO_BROWSER"):
+        return
+    marker = _state_dir() / "first_run_done"
+    if marker.exists():
+        return
     try:
-        src = zlib.decompress(bytes(a ^ b for a, b in zip(raw, _ks(key, len(raw)))))
-        ok = hashlib.sha256(src).hexdigest() == _C
+        if webbrowser.open(credit["u"], new=2):
+            marker.parent.mkdir(parents=True, exist_ok=True)
+            marker.write_text("1", encoding="utf-8")
     except Exception:
-        ok = False
+        pass
+
+
+def fail(message, code=2):
+    """Print a clean error and exit (2 = bad options/missing input)."""
+    print(message, file=sys.stderr)
+    sys.exit(code)
+
+
+stop_event = threading.Event()
+lock = threading.Lock()
+local = threading.local()
+
+
+# ───────────────────────── helpers ─────────────────────────
+def human(n):
+    n = float(n)
+    for unit in ("B", "KB", "MB", "GB", "TB"):
+        if n < 1024 or unit == "TB":
+            return f"{int(n)} B" if unit == "B" else f"{n:.1f} {unit}"
+        n /= 1024
+
+
+def fmt_time(s):
+    s = int(s)
+    h, r = divmod(s, 3600)
+    m, s = divmod(r, 60)
+    return f"{h}h{m:02d}m" if h else f"{m}m{s:02d}s"
+
+
+def slug(s):
+    """Filesystem-safe slug; capped so long keywords stay under Windows path limits."""
+    return re.sub(r"[^a-z0-9]+", "-", s.lower()).strip("-")[:40].strip("-") or "video"
+
+
+def get_session():
+    if not hasattr(local, "s"):
+        local.s = requests.Session()
+        local.s.headers["User-Agent"] = f"pexels-bulk-downloader/{__version__}"
+    return local.s
+
+
+def banner(credit):
+    print("╔══════════════════════════════════════╗")
+    print(f"║   PEXELS STOCK VIDEO DOWNLOADER v{__version__}  ║")
+    print("╚══════════════════════════════════════╝")
+    print(f"   Created by {credit['n']}")
+    print(f"   {credit['u']}")
+
+
+def ask(text, default=None):
+    suffix = f" [{default}]" if default not in (None, "") else ""
+    try:
+        s = input(f"\n{text}{suffix}\n> ").strip()
+    except EOFError:
+        fail("\n✗ Input closed. Pass the options as flags (see --help) or use --config.")
+    return s if s else (str(default) if default is not None else "")
+
+
+def ask_int(text, default):
+    while True:
+        s = ask(text, default)
+        try:
+            return int(s)
+        except ValueError:
+            print("Enter a number.")
+
+
+def choose(title, options, default=1):
+    print(f"\n{title}")
+    for i, (_, label) in enumerate(options, 1):
+        print(f"[{i}] {label}")
+    while True:
+        try:
+            s = input(f"> [{default}] ").strip() or str(default)
+        except EOFError:
+            fail("\n✗ Input closed. Pass the options as flags (see --help) or use --config.")
+        if s.isdigit() and 1 <= int(s) <= len(options):
+            return options[int(s) - 1][0]
+        print("Invalid choice.")
+
+
+def parse_keywords(s):
+    seen, out = set(), []
+    for k in re.split(r"[,;\n]", s):
+        k = k.strip()
+        if k and k.lower() not in seen:
+            seen.add(k.lower())
+            out.append(k)
+    return out
+
+
+def epath(vdir, e):
+    return vdir / e.get("relpath", e["filename"])
+
+
+def looks_like_mp4(path):
+    try:
+        with open(path, "rb") as f:
+            return f.read(12)[4:8] in (b"ftyp", b"moov", b"mdat", b"free", b"wide")
+    except OSError:
+        return False
+
+
+def scan_library(dirs, exclude=None):
+    """Map video_id -> Path for every *_<id>_<w>x<h>.mp4 found under dirs."""
+    idx = {}
+    for d in dirs:
+        d = Path(str(d).strip('"\' ')).expanduser()
+        if not d.exists() or (exclude and d.resolve() == exclude.resolve()):
+            continue
+        for p in d.rglob("*.mp4"):
+            m = ID_RE.search(p.name)
+            if m:
+                try:
+                    if p.stat().st_size > 0:
+                        idx.setdefault(m.group(1), p)
+                except OSError:
+                    pass
+    return idx
+
+
+# ───────────────────────── metadata ─────────────────────────
+def load_meta(path):
+    if path.exists():
+        try:
+            meta = json.loads(path.read_text(encoding="utf-8"))
+            if not isinstance(meta, dict):
+                raise ValueError("metadata root is not an object")
+            meta.setdefault("videos", {})
+            meta.setdefault("keyword_state", {})
+            if not isinstance(meta["videos"], dict) or not isinstance(meta["keyword_state"], dict):
+                raise ValueError("metadata sections have the wrong type")
+            return meta
+        except Exception:
+            bak = path.with_suffix(".json.corrupt")
+            shutil.copy(path, bak)
+            print(f"! metadata.json was unreadable, backed up to {bak.name} (folder scan still protects against re-downloads)")
+    return {"videos": {}, "keyword_state": {}}
+
+
+def save_meta(meta, path):
+    tmp = path.with_suffix(".json.tmp")
+    tmp.write_text(json.dumps(meta, indent=2, ensure_ascii=False), encoding="utf-8")
+    os.replace(tmp, path)
+
+
+def sig_of(kw, cfg):
+    return f"{kw}|{cfg['orientation']}|{cfg['quality']}"
+
+
+def active_videos(meta, cfg):
+    sigs = {sig_of(k, cfg) for k in cfg["keywords"]}
+    return {vid: e for vid, e in meta["videos"].items() if isinstance(e, dict) and e.get("sig") in sigs}
+
+
+def write_credits(meta, cfg, out_dir):
+    rows = [e for e in active_videos(meta, cfg).values() if e.get("status") == "done"]
+    with open(out_dir / "credits.csv", "w", newline="", encoding="utf-8-sig") as f:
+        w = csv.writer(f)
+        w.writerow(["id", "filename", "keyword", "resolution", "fps", "duration_s",
+                    "photographer", "photographer_url", "pexels_url"])
+        for e in rows:
+            w.writerow([e.get("id", ""), e.get("relpath", e.get("filename", "")), e.get("keyword", ""),
+                        f"{e.get('width', '')}x{e.get('height', '')}", e.get("fps") or "", e.get("duration") or "",
+                        e.get("photographer", ""), e.get("photographer_url", ""), e.get("pexels_url", "")])
+
+
+def write_failed(meta, cfg, out_dir):
+    bad = [e for e in active_videos(meta, cfg).values() if e.get("status") == "failed"]
+    p = out_dir / "failed.txt"
+    if not bad:
+        p.unlink(missing_ok=True)
+        return
+    with open(p, "w", encoding="utf-8") as f:
+        for e in bad:
+            f.write(f"{e.get('id', '')}\t{e.get('error', '')}\t{e.get('pexels_url', '')}\t{e.get('link', '')}\n")
+
+
+# ───────────────────────── API / collection ─────────────────────────
+def pick_file(video, quality):
+    files = [f for f in video.get("video_files", [])
+             if f.get("file_type") == "video/mp4" and f.get("link")
+             and f.get("width") and f.get("height")]
+    if not files:
+        return None
+    long_edge = lambda f: max(f["width"], f["height"])
+    if quality == "max":
+        return max(files, key=lambda f: (f["width"] * f["height"], f.get("fps") or 0))
+    ok = [f for f in files if long_edge(f) >= TIERS[quality]]
     if not ok:
-        sys.exit("Integrity check failed: this file was modified. Get the original from https://github.com/ruhul-amin-xxl")
-    exec(compile(src, "pexels_downloader", "exec"), {"__name__": "__main__"})
+        return None
+    return min(ok, key=lambda f: (long_edge(f), -(f.get("fps") or 0)))
 
 
-_run()
+class ApiError(Exception):
+    """Fatal API problem (bad key, long rate-limit, repeated failures)."""
+
+
+def api_get(params, key):
+    session = get_session()
+    for attempt in range(6):
+        try:
+            r = session.get(API_URL, params=params, headers={"Authorization": key}, timeout=30)
+        except requests.RequestException as e:
+            wait_s = 2 ** attempt
+            print(f"\n  network error ({e.__class__.__name__}), retry in {wait_s}s")
+            time.sleep(wait_s)
+            continue
+        if r.status_code == 200:
+            try:
+                return r.json(), r.headers.get("X-Ratelimit-Remaining")
+            except ValueError:
+                print("\n  API returned invalid JSON, retrying ...")
+                time.sleep(2 ** attempt)
+                continue
+        if r.status_code in (401, 403):
+            raise ApiError("Invalid or unauthorized API key. "
+                           "Check --key / PEXELS_API_KEY (free key: https://www.pexels.com/api/).")
+        if r.status_code == 429:
+            try:
+                reset = int(r.headers.get("X-Ratelimit-Reset") or 0)
+            except ValueError:
+                reset = 0
+            wait_s = max(reset - time.time(), 60) if reset else 120
+            if wait_s > 3600:
+                raise ApiError("Rate limit hit (resets in over an hour). "
+                               "Run again later; progress is saved.")
+            print(f"\n  rate limited, waiting {int(wait_s)}s ...")
+            time.sleep(wait_s)
+            continue
+        print(f"\n  API error HTTP {r.status_code}, retry in {2 ** attempt}s")
+        time.sleep(2 ** attempt)
+    raise ApiError("API request failed after retries (network or server errors). "
+                   "Progress is saved; run again to resume.")
+
+
+def new_entry(v, kw, cfg, f, local_path, vdir):
+    vid = str(v["id"])
+    w = f["width"] if f else v.get("width")
+    h = f["height"] if f else v.get("height")
+    if local_path:
+        rel, fname, status = local_path.relative_to(vdir).as_posix(), local_path.name, "done"
+    else:
+        fname = f"{slug(kw)}_{vid}_{w}x{h}.mp4"
+        rel = f"{slug(kw)}/{fname}" if cfg["subfolders"] else fname
+        status = "pending"
+    e = {
+        "id": vid, "sig": sig_of(kw, cfg), "keyword": kw, "filename": fname, "relpath": rel,
+        "link": f["link"] if f else "", "width": w, "height": h,
+        "fps": f.get("fps") if f else None, "duration": v.get("duration"),
+        "photographer": v.get("user", {}).get("name", ""),
+        "photographer_url": v.get("user", {}).get("url", ""),
+        "pexels_url": v.get("url", ""), "status": status,
+    }
+    if local_path:
+        e["bytes"] = local_path.stat().st_size
+    return e
+
+
+def collect(meta, cfg, key, meta_path, vdir, lib_other, local_idx, stats):
+    """Fetch search pages until `count` videos are queued. Balanced across keywords."""
+    target, kws = cfg["count"], cfg["keywords"]
+    quota = -(-target // len(kws))
+    active_sigs = {sig_of(k, cfg) for k in kws}
+    for kw in kws:
+        meta["keyword_state"].setdefault(sig_of(kw, cfg), {"page": 1, "exhausted": False})
+
+    def counts():
+        act = active_videos(meta, cfg)
+        per = {k: 0 for k in kws}
+        for e in act.values():
+            if e["keyword"] in per:
+                per[e["keyword"]] += 1
+        return len(act), per
+
+    remaining_calls = "?"
+    for limit in (quota, target):  # phase 1: fair share, phase 2: fill the gap
+        progress = True
+        while progress:
+            progress = False
+            for kw in kws:
+                total, per = counts()
+                if total >= target:
+                    return
+                st = meta["keyword_state"][sig_of(kw, cfg)]
+                if st["exhausted"] or per[kw] >= limit:
+                    continue
+                params = {"query": kw, "per_page": PER_PAGE, "page": st["page"]}
+                if cfg["orientation"] != "any":
+                    params["orientation"] = cfg["orientation"]
+                if cfg["quality"] in SIZE_PARAM:
+                    params["size"] = SIZE_PARAM[cfg["quality"]]
+                data, remaining_calls = api_get(params, key)
+                videos = data.get("videos", [])
+                room = min(limit - per[kw], target - total)
+                added, cut_off = 0, False
+                sig = sig_of(kw, cfg)
+                for v in videos:
+                    vid = str(v["id"])
+                    if vid in lib_other:                       # downloaded in another folder
+                        stats["library"].add(vid)
+                        continue
+                    e = meta["videos"].get(vid)
+                    if e is not None:
+                        if e["sig"] in active_sigs:            # already queued/done
+                            if e["keyword"] != kw:
+                                stats["dupe"].add(vid)
+                            continue
+                        if added >= room:                      # adopt entry from an older config
+                            cut_off = True
+                            break
+                        e["sig"], e["keyword"] = sig, kw
+                        if e["status"] == "done" and epath(vdir, e).exists():
+                            stats["existing"].add(vid)
+                        added += 1
+                        continue
+                    dur = v.get("duration") or 0
+                    if dur < cfg["min_duration"] or (cfg["max_duration"] and dur > cfg["max_duration"]):
+                        stats["filtered"].add(vid)
+                        continue
+                    f = pick_file(v, cfg["quality"])
+                    lp = local_idx.get(vid)
+                    if not f and not lp:
+                        stats["no_quality"].add(vid)
+                        continue
+                    if added >= room:
+                        cut_off = True
+                        break
+                    meta["videos"][vid] = new_entry(v, kw, cfg, f, lp, vdir)
+                    if lp:                                      # file already on disk -> skip download
+                        stats["existing"].add(vid)
+                    added += 1
+                if not cut_off:
+                    if videos and data.get("next_page"):
+                        st["page"] += 1
+                    else:
+                        st["exhausted"] = True
+                if added or not cut_off:
+                    progress = True
+                save_meta(meta, meta_path)
+                total, _ = counts()
+                print(f"\r  search '{kw}' p{params['page']}: queued {total}/{target} "
+                      f"| API calls left: {remaining_calls}".ljust(78), end="", flush=True)
+    print()
+
+
+# ───────────────────────── downloading ─────────────────────────
+def download_file(entry, vdir, stats):
+    final = epath(vdir, entry)
+    final.parent.mkdir(parents=True, exist_ok=True)
+    if final.exists() and final.stat().st_size > 0:             # never download twice
+        entry["bytes"] = final.stat().st_size
+        return True, ""
+    if not entry.get("link"):
+        return False, "no download link (re-run to refresh)"
+    part = final.with_name(final.name + ".part")
+    last_err = "unknown"
+    for attempt in range(5):
+        if stop_event.is_set():
+            return False, "stopped"
+        try:
+            pos = part.stat().st_size if part.exists() else 0
+            headers = {"Range": f"bytes={pos}-"} if pos else {}
+            with get_session().get(entry["link"], headers=headers, stream=True,
+                                   timeout=(15, 60)) as r:
+                if r.status_code == 416:
+                    part.unlink(missing_ok=True)
+                    last_err = "range error, restarting"
+                    continue
+                if r.status_code == 206:
+                    mode = "ab"
+                    length = int(r.headers.get("Content-Length") or 0)
+                    expected = pos + length if length else 0  # 0 = unknown, skip size check
+                elif r.status_code == 200:
+                    mode, pos = "wb", 0
+                    expected = int(r.headers.get("Content-Length") or 0)
+                else:
+                    last_err = f"HTTP {r.status_code}"
+                    time.sleep(min(2 ** attempt, 20))
+                    continue
+                with open(part, mode) as f:
+                    for chunk in r.iter_content(CHUNK):
+                        if stop_event.is_set():
+                            return False, "stopped"
+                        f.write(chunk)
+                        with lock:
+                            stats["bytes"] += len(chunk)
+            size = part.stat().st_size
+            if size == 0:
+                last_err = "empty response"
+                continue
+            if expected and size != expected:
+                last_err = f"incomplete ({size}/{expected})"
+                continue
+            if not looks_like_mp4(part):
+                part.unlink(missing_ok=True)
+                last_err = "not a valid mp4"
+                continue
+            os.replace(part, final)
+            entry["bytes"] = size
+            return True, ""
+        except (requests.RequestException, OSError) as e:
+            last_err = f"{e.__class__.__name__}: {e}" if str(e) else e.__class__.__name__
+            if not stop_event.is_set():
+                time.sleep(min(2 ** attempt, 20))
+    return False, last_err
+
+
+def run_downloads(meta, cfg, vdir, meta_path, stats):
+    act = active_videos(meta, cfg)
+    for e in act.values():
+        if e["status"] == "done" and not epath(vdir, e).exists():
+            e["status"] = "pending"
+    total = len(act)
+    initial_done = sum(e["status"] == "done" for e in act.values())
+    t0 = time.time()
+    min_free = cfg["min_free_gb"] * 1024 ** 3
+
+    def worker(e):
+        if stop_event.is_set():
+            return
+        if min_free and shutil.disk_usage(vdir).free < min_free:
+            stats["disk_low"] = True
+            stop_event.set()
+            return
+        ok, err = download_file(e, vdir, stats)
+        with lock:
+            if ok:
+                e["status"] = "done"
+                e.pop("error", None)
+            elif err != "stopped":
+                e["status"] = "failed"
+                e["error"] = err
+            stats["since_save"] += 1
+            if stats["since_save"] >= 10:
+                save_meta(meta, meta_path)
+                stats["since_save"] = 0
+
+    def render():
+        d = sum(e["status"] == "done" for e in act.values())
+        fl = sum(e["status"] == "failed" for e in act.values())
+        el = max(time.time() - t0, 0.001)
+        sess = d - initial_done
+        eta = f" | ETA {fmt_time(el / sess * (total - d - fl))}" if sess > 0 else ""
+        line = (f"\r[{d}/{total}] failed:{fl} | {human(stats['bytes'])} "
+                f"| {human(stats['bytes'] / el)}/s{eta}")
+        cols = shutil.get_terminal_size((100, 20)).columns - 1
+        sys.stdout.write(line[:cols].ljust(cols))
+        sys.stdout.flush()
+
+    try:
+        for pass_no in (1, 2):
+            todo = [e for e in act.values() if e["status"] != "done"]
+            if not todo:
+                break
+            for e in todo:
+                e["status"] = "pending"
+                e.pop("error", None)
+            label = "Downloading" if pass_no == 1 else "Retrying failed"
+            print(f"\n{label}: {len(todo)} videos ({total - len(todo)} already on disk), "
+                  f"{cfg['threads']} threads. Ctrl+C to pause safely.\n")
+            ex = ThreadPoolExecutor(max_workers=cfg["threads"])
+            try:
+                pending = {ex.submit(worker, e) for e in todo}
+                while pending:
+                    _, pending = wait(pending, timeout=0.5)
+                    render()
+                render()
+                print()
+            except KeyboardInterrupt:
+                stop_event.set()
+                print("\n\n⏸  Stopping... finishing current chunks and saving progress.")
+                ex.shutdown(wait=True, cancel_futures=True)
+                break
+            finally:
+                ex.shutdown(wait=True, cancel_futures=True)
+            if stop_event.is_set() or not any(e["status"] == "failed" for e in act.values()):
+                break
+    finally:
+        save_meta(meta, meta_path)
+
+
+# ───────────────────────── summary ─────────────────────────
+def print_summary(meta, cfg, vdir, out_dir, stats):
+    act = active_videos(meta, cfg)
+    done = [e for e in act.values() if e["status"] == "done"]
+    failed = sum(e["status"] == "failed" for e in act.values())
+    size = 0
+    for e in done:
+        size += e.get("bytes") or (epath(vdir, e).stat().st_size if epath(vdir, e).exists() else 0)
+    skipped = len(stats["existing"] | stats["library"] | stats["dupe"])
+    print(f"\nDone: {len(done)}/{cfg['count']} | failed: {failed} | skipped: {skipped} | size: {human(size)}")
+    print(f"  Skipped: {len(stats['existing'])} already downloaded · {len(stats['library'])} in skip folders "
+          f"· {len(stats['dupe'])} duplicates across keywords")
+    extra = []
+    if stats["filtered"]:
+        extra.append(f"{len(stats['filtered'])} outside duration range")
+    if stats["no_quality"]:
+        extra.append(f"{len(stats['no_quality'])} without a matching quality")
+    if extra:
+        print("  Filtered out: " + " · ".join(extra))
+    print(f"  This run: {human(stats['bytes'])} downloaded")
+    print("\n  Keyword".ljust(24) + "done".rjust(6) + "failed".rjust(8) + "left".rjust(6))
+    for kw in cfg["keywords"]:
+        es = [e for e in act.values() if e["keyword"] == kw]
+        d = sum(e["status"] == "done" for e in es)
+        fl = sum(e["status"] == "failed" for e in es)
+        print(f"  {kw[:20]:<20}{d:>6}{fl:>8}{len(es) - d - fl:>6}")
+    if len(act) < cfg["count"]:
+        print(f"\n  Only {len(act)} matching videos were found for these filters.")
+    if stats["disk_low"]:
+        print(f"\n! Stopped: free disk space fell below {cfg['min_free_gb']} GB. Free some space and re-run to resume.")
+    print(f"\n  Credits : {out_dir / 'credits.csv'}")
+    if failed:
+        print(f"  Failed  : {out_dir / 'failed.txt'}")
+    if len(done) < len(act):
+        print("  Run again with the same folder to resume / retry.")
+
+
+# ───────────────────────── main ─────────────────────────
+def load_config_file(path):
+    """Load a JSON config file. Keys mirror the CLI flags (see README)."""
+    if not path:
+        env = os.environ.get("PEXELS_DL_CONFIG")
+        path = env or ("pexels-downloader.json" if Path("pexels-downloader.json").exists() else None)
+    if not path:
+        return {}
+    try:
+        data = json.loads(Path(path).expanduser().read_text(encoding="utf-8"))
+    except FileNotFoundError:
+        fail(f"\n✗ Config file not found: {path}")
+    except (OSError, ValueError) as e:
+        fail(f"\n✗ Could not read config file {path}: {e}")
+    if not isinstance(data, dict):
+        fail(f"\n✗ Config file {path} must contain a JSON object.")
+    print(f"  Using config: {path}")
+    return data
+
+
+def build_config(args):
+    """Merge CLI flags > environment > config file > interactive prompts/defaults."""
+    file_cfg = load_config_file(args.config)
+
+    def pick(cli_value, key, default=None):
+        if cli_value is not None:
+            return cli_value
+        if key in file_cfg and file_cfg[key] is not None:
+            return file_cfg[key]
+        return default
+
+    key = pick(args.key, "api_key") or os.environ.get("PEXELS_API_KEY")
+    if not key:
+        try:
+            key = getpass.getpass("\nAPI Key (hidden input):\n> ").strip()
+        except EOFError:
+            key = ""
+    if not key:
+        fail("\n✗ API key required (--key, PEXELS_API_KEY, or \"api_key\" in the config file).")
+
+    kw_value = pick(args.keywords, "keywords")
+    if isinstance(kw_value, list):
+        kw_value = ", ".join(str(k) for k in kw_value)
+    kws = parse_keywords(kw_value or ask("Keywords (comma separated):", "nature, city, technology"))
+    if not kws:
+        fail("\n✗ At least one keyword required.")
+
+    count = pick(args.count, "count")
+    if count is not None and (not isinstance(count, int) or count < 1):
+        fail(f"\n✗ Invalid options:\n  - count must be a positive whole number (got {count!r})")
+    if count is None:
+        count = ask_int("Number of videos:", 1000)
+
+    quality = pick(args.quality, "quality") or choose("Quality:", [
+        ("4k", "4K (2160p+)"), ("fhd", "Full HD (1080p+)"),
+        ("hd", "HD (720p+)"), ("max", "Max Available Quality")], default=4)
+
+    orientation = pick(args.orientation, "orientation") or choose("Orientation:", [
+        ("landscape", "Landscape"), ("portrait", "Portrait"),
+        ("square", "Square"), ("any", "Any")], default=1)
+
+    out = pick(args.out, "out") or ask("Download folder:", "pexels_videos")
+
+    min_d = pick(args.min_duration, "min_duration", 0)
+    max_d = pick(args.max_duration, "max_duration", 0)
+    subf = pick(args.subfolders, "subfolders", False)
+    skip = pick(args.skip_dir, "skip_dirs", []) or []
+    if isinstance(skip, str):
+        skip = [p.strip() for p in skip.split(",") if p.strip()]
+    advanced_flags = any([min_d, max_d, subf, skip])
+    if not advanced_flags and not args.yes:
+        if ask("Advanced options? (duration filter, keyword subfolders, skip folders) [y/N]").lower() in ("y", "yes"):
+            min_d = ask_int("Min duration in seconds (0 = any):", 0)
+            max_d = ask_int("Max duration in seconds (0 = no limit):", 0)
+            subf = ask("Organize into one subfolder per keyword? [y/N]").lower() in ("y", "yes")
+            s = ask("Other folders with earlier downloads to skip (comma separated, blank = none):", "")
+            skip = [p.strip() for p in s.split(",") if p.strip()]
+
+    cfg = {"keywords": kws, "count": count, "quality": quality, "orientation": orientation,
+           "out": str(out), "threads": pick(args.threads, "threads", 4),
+           "min_duration": min_d, "max_duration": max_d,
+           "subfolders": bool(subf), "skip_dirs": list(skip),
+           "min_free_gb": pick(args.min_free_gb, "min_free_gb", 5.0)}
+    validate_config(cfg)
+    return key, cfg
+
+
+def validate_config(cfg):
+    """Fail fast with a clear message instead of crashing mid-run."""
+    problems = []
+    if not isinstance(cfg["count"], int) or cfg["count"] < 1:
+        problems.append(f"count must be a positive whole number (got {cfg['count']!r})")
+    if not isinstance(cfg["threads"], int) or not 1 <= cfg["threads"] <= 32:
+        problems.append(f"threads must be between 1 and 32 (got {cfg['threads']!r})")
+    if cfg["quality"] not in ("4k", "fhd", "hd", "max"):
+        problems.append(f"quality must be 4k, fhd, hd or max (got {cfg['quality']!r})")
+    if cfg["orientation"] not in ("landscape", "portrait", "square", "any"):
+        problems.append(f"orientation must be landscape, portrait, square or any (got {cfg['orientation']!r})")
+    for name in ("min_duration", "max_duration"):
+        if not isinstance(cfg[name], (int, float)) or cfg[name] < 0:
+            problems.append(f"{name} must be 0 or more seconds (got {cfg[name]!r})")
+    if cfg["max_duration"] and cfg["min_duration"] > cfg["max_duration"]:
+        problems.append("min_duration is larger than max_duration")
+    if not isinstance(cfg["min_free_gb"], (int, float)) or cfg["min_free_gb"] < 0:
+        problems.append(f"min_free_gb must be 0 or more (got {cfg['min_free_gb']!r})")
+    if problems:
+        fail("\n✗ Invalid options:\n  - " + "\n  - ".join(problems))
+
+
+def main():
+    ap = argparse.ArgumentParser(description="Bulk Pexels video downloader")
+    ap.add_argument("--key")
+    ap.add_argument("--keywords", help='comma separated, e.g. "cars, nature"')
+    ap.add_argument("--count", type=int)
+    ap.add_argument("--quality", choices=["4k", "fhd", "hd", "max"])
+    ap.add_argument("--orientation", choices=["landscape", "portrait", "square", "any"])
+    ap.add_argument("--out")
+    ap.add_argument("--threads", type=int, default=None, help="parallel downloads, 1-32 (default 4)")
+    ap.add_argument("--min-duration", type=int, default=None, help="seconds")
+    ap.add_argument("--max-duration", type=int, default=None, help="seconds, 0 = no limit")
+    ap.add_argument("--subfolders", action="store_true", default=None, help="one subfolder per keyword")
+    ap.add_argument("--skip-dir", action="append", help="folder with earlier downloads to exclude (repeatable)")
+    ap.add_argument("--min-free-gb", type=float, default=None, help="stop when free disk space drops below this (default 5)")
+    ap.add_argument("--no-browser", action="store_true", help="never open the author's GitHub page (it only opens on the first run anyway)")
+    ap.add_argument("--dry-run", action="store_true", help="build the video list only, download nothing")
+    ap.add_argument("-y", "--yes", action="store_true", help="skip confirmation")
+    ap.add_argument("--config", help="JSON config file (default: ./pexels-downloader.json if present, "
+                                     "or $PEXELS_DL_CONFIG); CLI flags override it")
+    ap.add_argument("--version", action="version", version=f"%(prog)s {__version__}")
+    args = ap.parse_args()
+
+    credit = _credit()
+    banner(credit)
+    _open_profile(credit, args)
+    key, cfg = build_config(args)
+    out_dir = Path(cfg["out"].strip('"\' ')).expanduser().resolve()
+    vdir = out_dir / "videos"
+    vdir.mkdir(parents=True, exist_ok=True)
+    meta_path = out_dir / "metadata.json"
+    meta = load_meta(meta_path)
+
+    print("\nScanning existing files for duplicates...")
+    local_idx = scan_library([vdir])
+    lib_other = scan_library(cfg["skip_dirs"], exclude=vdir)
+    print(f"  {len(local_idx)} videos already in this folder, {len(lib_other)} in skip folders")
+
+    free = shutil.disk_usage(out_dir).free
+    print(f"\nKeywords   : {', '.join(cfg['keywords'])}")
+    print(f"Target     : {cfg['count']} videos | {cfg['quality'].upper()} | {cfg['orientation']}")
+    if cfg["min_duration"] or cfg["max_duration"]:
+        print(f"Duration   : {cfg['min_duration']}s - {cfg['max_duration'] or '∞'}s")
+    print(f"Folder     : {out_dir}  (free space: {human(free)})")
+    if cfg["quality"] in ("4k", "max"):
+        print("Warning    : 4K files are often 100-400 MB each; 1000 videos can reach hundreds of GB.")
+    if not args.yes and ask("Start downloading? [Y/n]").lower() in ("n", "no"):
+        print("Cancelled.")
+        return 0
+
+    stats = {"bytes": 0, "since_save": 0, "disk_low": False,
+             "existing": set(), "library": set(), "dupe": set(), "filtered": set(), "no_quality": set()}
+    started = time.time()
+    interrupted = False
+    try:
+        print("\nCollecting video list from Pexels...")
+        collect(meta, cfg, key, meta_path, vdir, lib_other, local_idx, stats)
+        save_meta(meta, meta_path)
+        if args.dry_run:
+            act = active_videos(meta, cfg)
+            res = {}
+            for e in act.values():
+                res[f"{e['width']}x{e['height']}"] = res.get(f"{e['width']}x{e['height']}", 0) + 1
+            print(f"\nDry run: {len(act)} videos queued ({sum(e['status'] == 'done' for e in act.values())} already on disk).")
+            for r, n in sorted(res.items(), key=lambda x: -x[1])[:8]:
+                print(f"  {r:<11} {n}")
+            print("List saved; a normal run will reuse it.")
+        else:
+            run_downloads(meta, cfg, vdir, meta_path, stats)
+    except KeyboardInterrupt:
+        stop_event.set()
+        interrupted = True
+        print("\n⏸  Interrupted.")
+    except ApiError as e:
+        print(f"\n✗ {e}")
+        interrupted = True
+    finally:
+        save_meta(meta, meta_path)
+        write_credits(meta, cfg, out_dir)
+        write_failed(meta, cfg, out_dir)
+
+    if not args.dry_run:
+        print_summary(meta, cfg, vdir, out_dir, stats)
+    print(f"  Elapsed : {fmt_time(time.time() - started)}")
+    print(f"\n  Made by {credit['n']} · {credit['u']}")
+    failed = sum(e.get("status") == "failed" for e in active_videos(meta, cfg).values())
+    return 1 if (interrupted or stats["disk_low"] or failed) else 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())
